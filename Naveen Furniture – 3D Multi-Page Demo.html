@@ -1,0 +1,161 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<title>Naveen Furniture – Shastri Park, Delhi</title>
+<style>
+:root{--bg:#f5efe7;--bg2:#ebe0d1;--card:#ffffffcc;--ink:#231a12;--muted:#75655a;--gold:#b5742f;--gold2:#d99a4e;--line:#00000014;--sh:rgba(60,35,10,.22);
+box-sizing:border-box;padding-top:env(safe-area-inset-top,0px);padding-bottom:env(safe-area-inset-bottom,0px)}
+@media (prefers-color-scheme:dark){:root:not([data-theme="light"]){--bg:#14100d;--bg2:#1f1812;--card:#2a2119cc;--ink:#f4ebe0;--muted:#b5a393;--gold:#e0a059;--gold2:#f2c27d;--line:#ffffff18;--sh:rgba(0,0,0,.6);color-scheme:dark}}
+:root[data-theme="dark"]{--bg:#14100d;--bg2:#1f1812;--card:#2a2119cc;--ink:#f4ebe0;--muted:#b5a393;--gold:#e0a059;--gold2:#f2c27d;--line:#ffffff18;--sh:rgba(0,0,0,.6);color-scheme:dark}
+*{box-sizing:border-box}html{scroll-padding-top:80px}
+body{margin:0;background:radial-gradient(900px 500px at 80% -10%,var(--bg2),transparent),var(--bg);color:var(--ink);font-family:system-ui,-apple-system,"Segoe UI",Roboto,sans-serif;line-height:1.6;min-height:100vh}
+h1,h2,h3,.logo{font-family:Georgia,"Times New Roman",serif;margin:0}
+a{color:inherit;text-decoration:none}.wrap{max-width:1140px;margin:auto;padding:0 18px}
+header{position:sticky;top:0;z-index:20;backdrop-filter:blur(14px);background:var(--card);border-bottom:1px solid var(--line)}
+header .wrap{display:flex;align-items:center;justify-content:space-between;height:64px;gap:10px}
+.logo{font-size:1.3rem;font-weight:700;color:var(--gold)}.logo small{display:block;font:600 .58rem system-ui;letter-spacing:.2em;color:var(--muted);text-transform:uppercase}
+nav{display:flex;gap:6px}nav a{padding:8px 14px;border-radius:99px;font-size:.92rem;transition:.2s}
+nav a:hover,nav a.on{background:var(--gold);color:#fff}
+.btn{background:linear-gradient(135deg,var(--gold2),var(--gold));color:#fff;border:0;border-radius:12px;padding:11px 20px;font:600 .92rem system-ui;cursor:pointer;display:inline-block;box-shadow:0 8px 18px -6px var(--gold);transition:transform .2s,box-shadow .2s}
+.btn:hover{transform:translateY(-2px) translateZ(0);box-shadow:0 14px 24px -8px var(--gold)}
+.btn.ghost{background:none;color:var(--gold);border:1.5px solid var(--gold);box-shadow:none}
+.cartbtn{background:var(--card);color:var(--ink);border:1px solid var(--line);box-shadow:none;padding:9px 14px}.cartbtn b{background:var(--gold);color:#fff;border-radius:99px;font-size:.72rem;padding:1px 7px;margin-left:4px}
+.page{display:none;padding:44px 0 60px;animation:in .5s}.page.on{display:block}
+@keyframes in{from{opacity:0;transform:translateY(18px)}}
+.hero{display:grid;grid-template-columns:1.1fr 1fr;gap:30px;align-items:center;min-height:62vh}
+.hero h1{font-size:clamp(2.2rem,5.5vw,3.8rem);line-height:1.1;margin-bottom:14px}.hero h1 span{color:var(--gold)}
+.hero p{color:var(--muted);max-width:470px;margin:0 0 24px}
+.stage{perspective:900px;display:grid;place-items:center;height:340px}
+.cube{width:170px;height:170px;position:relative;transform-style:preserve-3d;animation:spin 16s linear infinite}
+.cube i{position:absolute;inset:0;display:grid;place-items:center;font-size:4.2rem;font-style:normal;background:var(--card);border:1px solid var(--line);backdrop-filter:blur(6px);border-radius:18px;box-shadow:inset 0 0 40px #ffffff22}
+.cube i:nth-child(1){transform:translateZ(85px)}.cube i:nth-child(2){transform:rotateY(90deg) translateZ(85px)}.cube i:nth-child(3){transform:rotateY(180deg) translateZ(85px)}.cube i:nth-child(4){transform:rotateY(-90deg) translateZ(85px)}.cube i:nth-child(5){transform:rotateX(90deg) translateZ(85px)}.cube i:nth-child(6){transform:rotateX(-90deg) translateZ(85px)}
+@keyframes spin{from{transform:rotateX(-18deg) rotateY(0)}to{transform:rotateX(-18deg) rotateY(360deg)}}
+.floor{position:absolute;bottom:20px;width:200px;height:26px;border-radius:50%;background:radial-gradient(var(--sh),transparent 70%)}
+.grid{display:grid;grid-template-columns:repeat(auto-fill,minmax(230px,1fr));gap:22px;perspective:1100px}
+.tilt{transform-style:preserve-3d;transition:transform .15s ease-out,box-shadow .3s;background:var(--card);border:1px solid var(--line);border-radius:18px;box-shadow:0 18px 30px -16px var(--sh);backdrop-filter:blur(8px)}
+.tilt:hover{box-shadow:0 30px 44px -18px var(--sh)}
+.tile{height:170px;margin:12px 12px 0;border-radius:12px;background:linear-gradient(145deg,var(--bg2),var(--bg));display:grid;place-items:center;font-size:4.6rem;position:relative;overflow:hidden;transform:translateZ(30px)}
+.tile img{position:absolute;inset:0;width:100%;height:100%;object-fit:cover}
+.tag{position:absolute;top:8px;left:8px;z-index:1;background:var(--gold);color:#fff;font-size:.68rem;padding:2px 9px;border-radius:99px}
+.info{padding:14px 16px 16px;transform:translateZ(20px)}.info h3{font-size:1.05rem}.info span{color:var(--muted);font-size:.84rem}
+.price{display:flex;justify-content:space-between;align-items:center;margin-top:10px}.price b{color:var(--gold);font-size:1.1rem}.price s{color:var(--muted);font-size:.8rem;margin-left:6px}.price .btn{padding:7px 14px;font-size:.84rem}
+.perks{display:grid;grid-template-columns:repeat(4,1fr);gap:16px;margin-top:40px;perspective:900px}
+.perks .tilt{padding:20px;text-align:center;font-size:.92rem}
+h2{font-size:2rem;margin-bottom:6px}.sub{color:var(--muted);margin:0 0 24px}
+.filters{display:flex;gap:8px;flex-wrap:wrap;margin-bottom:22px}
+.chip{border:1px solid var(--line);background:var(--card);color:var(--ink);border-radius:99px;padding:7px 16px;cursor:pointer}.chip.on{background:var(--gold);color:#fff;border-color:var(--gold)}
+.two{display:grid;grid-template-columns:1fr 1fr;gap:30px;align-items:center}
+.pad{padding:26px}.pad p{color:var(--muted);margin:6px 0}
+input,textarea{width:100%;padding:12px;margin-bottom:10px;border:1px solid var(--line);border-radius:10px;background:var(--bg);color:var(--ink);font:inherit}
+footer{border-top:1px solid var(--line);padding:22px 0;text-align:center;color:var(--muted);font-size:.85rem}
+#drawer{position:fixed;inset:0 0 0 auto;width:min(380px,100%);z-index:40;background:var(--bg);transform:translateX(105%);transition:transform .35s;display:flex;flex-direction:column;box-shadow:-10px 0 30px var(--sh);padding-top:env(safe-area-inset-top,0px);padding-bottom:env(safe-area-inset-bottom,0px)}
+#drawer.open{transform:none}#veil{position:fixed;inset:0;background:#0007;z-index:30;display:none}#veil.on{display:block}
+.dh,.df{padding:16px 18px;display:flex;justify-content:space-between;align-items:center}.dh{border-bottom:1px solid var(--line)}.df{border-top:1px solid var(--line);flex-direction:column;align-items:stretch;gap:10px}
+#items{flex:1;overflow:auto;padding:8px 18px}.row{display:flex;gap:10px;align-items:center;padding:10px 0;border-bottom:1px solid var(--line);font-size:.9rem}.row .e{font-size:2rem}.row div{flex:1}
+.qty button{width:26px;height:26px;border-radius:6px;border:1px solid var(--line);background:var(--card);color:var(--ink);cursor:pointer}
+.tot{display:flex;justify-content:space-between;font-weight:700}.x{background:none;border:0;font-size:1.5rem;cursor:pointer;color:var(--ink)}
+@media (max-width:780px){nav{position:fixed;bottom:0;left:0;right:0;justify-content:space-around;background:var(--bg);border-top:1px solid var(--line);padding:6px 6px calc(6px + env(safe-area-inset-bottom,0px));z-index:25}
+.hero,.two{grid-template-columns:1fr}.perks{grid-template-columns:1fr 1fr}.stage{height:260px}footer{margin-bottom:56px}}
+@media (prefers-reduced-motion:reduce){.cube{animation:none}.page{animation:none}}
+</style>
+</head>
+<body>
+<header><div class="wrap">
+  <a href="#home" class="logo">Naveen Furniture<small>Shastri Park · Delhi</small></a>
+  <nav id="nav"><a href="#home">Home</a><a href="#shop">Shop</a><a href="#about">About</a><a href="#contact">Contact</a></nav>
+  <button class="btn cartbtn" id="openCart" aria-label="Open cart">🛒 <b id="count">0</b></button>
+</div></header>
+
+<main class="wrap">
+<section class="page" id="home">
+  <div class="hero">
+    <div>
+      <h1>Furniture that makes a <span>house a home</span></h1>
+      <p>Solid wood sofas, beds, dining sets and storage, made with care and delivered across Delhi NCR. Visit our showroom in Shastri Park.</p>
+      <a href="#shop" class="btn">Explore Collection</a> <a href="#contact" class="btn ghost">Visit Showroom</a>
+    </div>
+    <div class="stage" aria-hidden="true"><div class="cube"><i>🛋️</i><i>🛏️</i><i>🪑</i><i>🚪</i><i>💡</i><i>📺</i></div><div class="floor"></div></div>
+  </div>
+  <div class="perks"><div class="tilt">🚚<br>Delivery across Delhi NCR</div><div class="tilt">🪵<br>Solid wood quality</div><div class="tilt">🔧<br>Free assembly</div><div class="tilt">💳<br>COD &amp; UPI accepted</div></div>
+  <h2 style="margin-top:50px">Featured</h2><p class="sub">Customer favourites this season.</p>
+  <div class="grid" id="featured"></div>
+</section>
+
+<section class="page" id="shop">
+  <h2>Shop</h2><p class="sub">Demo products and prices for preview.</p>
+  <div class="filters" id="filters"></div><div class="grid" id="grid"></div>
+</section>
+
+<section class="page" id="about">
+  <div class="two">
+    <div class="stage" aria-hidden="true"><div class="cube" style="animation-duration:22s"><i>🪵</i><i>🔨</i><i>🪑</i><i>🛋️</i><i>🏠</i><i>⭐</i></div><div class="floor"></div></div>
+    <div><h2>About Naveen Furniture</h2><p class="sub">A trusted local shop in Shastri Park, Delhi.</p>
+    <p>We make and sell furniture that suits Indian homes: sturdy, comfortable and fairly priced. Custom sizes and finishes are available on request.</p>
+    <div class="tilt pad"><b>Why customers choose us</b><p>✔ Solid wood and quality fittings<br>✔ Made-to-order sizes<br>✔ Doorstep delivery and assembly</p></div></div>
+  </div>
+</section>
+
+<section class="page" id="contact">
+  <h2>Contact Us</h2><p class="sub">Visit the showroom or send an enquiry.</p>
+  <div class="two">
+    <div class="tilt pad"><h3>Showroom</h3><p>📍 Naveen Furniture, Shastri Park, Delhi</p><p>🕙 Mon–Sun, 10:00 AM – 8:00 PM</p><p>📞 +91 98XXX XXXXX</p></div>
+    <form class="tilt pad" id="enq"><input id="n" placeholder="Your name" required><input id="p" type="tel" placeholder="Phone number" required><textarea id="m" rows="3" placeholder="What are you looking for?"></textarea><button class="btn" type="submit">Send Enquiry</button><p id="ok" style="color:var(--gold)"></p></form>
+  </div>
+</section>
+</main>
+<footer>© 2026 Naveen Furniture, Shastri Park, Delhi · Demo website</footer>
+
+<div id="veil"></div>
+<aside id="drawer" aria-label="Shopping cart">
+  <div class="dh"><h3>Your Cart</h3><button class="x" id="closeCart" aria-label="Close cart">×</button></div>
+  <div id="items"></div>
+  <div class="df"><div class="tot"><span>Total</span><span id="total">₹0</span></div><button class="btn" id="checkout">Place Demo Order</button></div>
+</aside>
+
+<script>
+const products=[
+{id:1,name:"3-Seater Fabric Sofa",cat:"Sofas",price:24999,old:29999,e:"🛋️",tag:"Bestseller",d:"Soft cushions, teak frame"},
+{id:2,name:"L-Shape Corner Sofa",cat:"Sofas",price:38999,old:44999,e:"🛋️",d:"Seats 6, washable covers"},
+{id:3,name:"Queen Size Bed",cat:"Beds",price:21499,old:25999,e:"🛏️",tag:"New",d:"Sheesham wood, with storage"},
+{id:4,name:"King Size Bed",cat:"Beds",price:28999,old:33999,e:"🛏️",d:"Hydraulic storage box"},
+{id:5,name:"6-Seater Dining Set",cat:"Dining",price:32999,old:37999,e:"🍽️",tag:"Sale",d:"Table with 6 cushioned chairs"},
+{id:6,name:"3-Door Wardrobe",cat:"Storage",price:26499,old:30999,e:"🚪",d:"Mirror door, 2 drawers"},
+{id:7,name:"Study Table",cat:"Office",price:7999,old:9499,e:"💻",d:"Cable hole, side shelf"},
+{id:8,name:"TV Unit",cat:"Living",price:12999,old:15499,e:"📺",d:"Up to 55-inch TV, closed storage"}
+];
+const cart={},$=s=>document.querySelector(s),fmt=n=>"₹"+n.toLocaleString("en-IN");let cat="All";
+/* Photos load from images/<product-name>.jpg (e.g. images/queen-size-bed.jpg); emoji stays if missing */
+const pic=p=>`<img src="images/${p.name.toLowerCase().replace(/[^a-z0-9]+/g,"-").replace(/-$/,"")}.jpg" alt="${p.name}" loading="lazy" onerror="this.remove()">`;
+const card=p=>`<article class="tilt"><div class="tile">${p.tag?`<span class="tag">${p.tag}</span>`:""}${p.e}${pic(p)}</div><div class="info"><h3>${p.name}</h3><span>${p.d}</span><div class="price"><div><b>${fmt(p.price)}</b><s>${fmt(p.old)}</s></div><button class="btn" data-add="${p.id}">Add</button></div></div></article>`;
+function drawShop(){
+  $("#filters").innerHTML=["All",...new Set(products.map(p=>p.cat))].map(c=>`<button class="chip ${c===cat?"on":""}" data-c="${c}">${c}</button>`).join("");
+  $("#grid").innerHTML=products.filter(p=>cat==="All"||p.cat===cat).map(card).join("");
+}
+function drawCart(){
+  let t=0,n=0;const ids=Object.keys(cart);
+  $("#items").innerHTML=ids.length?ids.map(id=>{const p=products.find(x=>x.id==id),q=cart[id];t+=p.price*q;n+=q;return `<div class="row"><span class="e">${p.e}</span><div>${p.name}<br><b>${fmt(p.price)}</b></div><span class="qty"><button data-dec="${id}" aria-label="Decrease">−</button> ${q} <button data-add="${id}" aria-label="Increase">+</button></span></div>`}).join(""):"<p style='color:var(--muted)'>Your cart is empty.</p>";
+  $("#total").textContent=fmt(t);$("#count").textContent=n;
+}
+const toggle=o=>{$("#drawer").classList.toggle("open",o);$("#veil").classList.toggle("on",o)};
+document.addEventListener("click",e=>{const t=e.target;
+  if(t.dataset.c){cat=t.dataset.c;drawShop()}
+  if(t.dataset.add){cart[t.dataset.add]=(cart[t.dataset.add]||0)+1;drawCart()}
+  if(t.dataset.dec){const i=t.dataset.dec;if(--cart[i]<=0)delete cart[i];drawCart()}});
+$("#openCart").onclick=()=>toggle(true);$("#closeCart").onclick=$("#veil").onclick=()=>toggle(false);
+$("#checkout").onclick=()=>{if(!Object.keys(cart).length)return alert("Please add something to your cart first.");alert("Demo order placed! The live site would connect to payment and order management.");for(const k in cart)delete cart[k];drawCart();toggle(false)};
+$("#enq").onsubmit=e=>{e.preventDefault();$("#ok").textContent="Thank you, "+$("#n").value+"! We’ll call you soon (demo).";e.target.reset()};
+/* 3D tilt on hover (skipped for touch and reduced motion) */
+const calm=matchMedia("(prefers-reduced-motion:reduce)").matches;
+document.addEventListener("pointermove",e=>{if(calm||e.pointerType==="touch")return;const c=e.target.closest(".tilt");document.querySelectorAll(".tilt[data-t]").forEach(x=>{if(x!==c){x.style.transform="";delete x.dataset.t}});
+  if(!c)return;const r=c.getBoundingClientRect(),x=(e.clientX-r.left)/r.width-.5,y=(e.clientY-r.top)/r.height-.5;c.dataset.t=1;c.style.transform=`rotateX(${-y*12}deg) rotateY(${x*14}deg) translateZ(10px)`});
+/* hash router */
+function route(){const h=["home","shop","about","contact"].includes(location.hash.slice(1))?location.hash.slice(1):"home";
+  document.querySelectorAll(".page").forEach(p=>p.classList.toggle("on",p.id===h));
+  document.querySelectorAll("#nav a").forEach(a=>a.classList.toggle("on",a.hash==="#"+h));scrollTo(0,0)}
+addEventListener("hashchange",route);
+$("#featured").innerHTML=products.slice(0,4).map(card).join("");drawShop();drawCart();route();
+</script>
+</body>
+</html>
